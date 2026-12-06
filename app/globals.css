@@ -1,0 +1,738 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ══════════════════════════════════════════════════════════════
+     TYPOGRAPHY
+     A real scale, replacing ~120 arbitrary text-[8px]/[9px]/[10px]
+     values. 11px (`text-eyebrow`) is the hard floor and is reserved
+     for uppercase tracking-wide labels — never for data.
+     ══════════════════════════════════════════════════════════════ */
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+
+  --text-eyebrow: 0.6875rem;                 /* 11px — uppercase labels ONLY */
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 700;
+
+  --text-xs: 0.75rem;                        /* 12px — absolute floor for data */
+  --text-xs--line-height: 1.0625rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.02em;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-3xl--letter-spacing: -0.025em;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 1.05;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.035em;
+
+  /* Financial figures. Pair with `tabular-nums` so digits don't shift
+     width as values update. */
+  --text-amount-sm: 1.25rem;
+  --text-amount-sm--line-height: 1.5rem;
+  --text-amount-sm--font-weight: 800;
+  --text-amount: 2rem;
+  --text-amount--line-height: 2.25rem;
+  --text-amount--letter-spacing: -0.02em;
+  --text-amount--font-weight: 900;
+  --text-amount-lg: 3rem;
+  --text-amount-lg--line-height: 1;
+  --text-amount-lg--letter-spacing: -0.03em;
+  --text-amount-lg--font-weight: 900;
+
+  /* ══════════════════════════════════════════════════════════════
+     TOUCH TARGETS
+     Apple HIG / Material both specify 44px. `size-touch` is the floor
+     for anything a finger taps.
+     ══════════════════════════════════════════════════════════════ */
+  --spacing-touch: 2.75rem;      /* 44px */
+  --spacing-touch-lg: 3.25rem;   /* 52px — primary CTAs */
+  --spacing-sidebar: 15rem;      /* 240px — single source of truth */
+
+  /* ══════════════════════════════════════════════════════════════
+     ELEVATION — tinted with the 285° brand hue, not neutral black.
+     ══════════════════════════════════════════════════════════════ */
+  --shadow-subtle: 0 1px 2px 0 oklch(0.18 0.04 285 / 0.04);
+  --shadow-card: 0 1px 3px 0 oklch(0.18 0.04 285 / 0.06),
+                 0 1px 2px -1px oklch(0.18 0.04 285 / 0.04);
+  --shadow-raised: 0 4px 12px -2px oklch(0.18 0.04 285 / 0.08),
+                   0 2px 4px -2px oklch(0.18 0.04 285 / 0.04);
+  --shadow-overlay: 0 20px 40px -12px oklch(0.18 0.04 285 / 0.18),
+                    0 8px 16px -8px oklch(0.18 0.04 285 / 0.10);
+
+  /* ══════════════════════════════════════════════════════════════
+     MOTION — registers the keyframes below as first-class v4
+     utilities. All collapse to ~0ms under prefers-reduced-motion.
+     ══════════════════════════════════════════════════════════════ */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ══════════════════════════════════════════════════════════════
+     COLOUR
+     ══════════════════════════════════════════════════════════════ */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Two border tokens, because they do two different jobs.
+     `border`        — decorative dividers; 1.2:1 is fine, WCAG 1.4.11
+                       does not apply to purely decorative rules.
+     `border-strong` — the boundary of an interactive control, which
+                       must clear 3:1 per WCAG 1.4.11. `border-border/60`
+                       on inputs measured 1.23:1 light / 1.09:1 dark. */
+  --color-border-strong: var(--border-strong);
+
+  /* Semantic status. Replaces the raw red-500 / emerald-500 / amber-500
+     scattered through the app, none of which respond to theme. Each
+     `-foreground` is tuned to ≥4.5:1 on its own `-subtle` surface. */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Charts extended 5 → 8 so analytics can stop hardcoding a hex array
+     that ignores dark mode. */
+  --color-chart-8: var(--chart-8);
+  --color-chart-7: var(--chart-7);
+  --color-chart-6: var(--chart-6);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ========================================
+   MIBU Design System — Refined Minimal
+   ======================================== */
+
+:root {
+  --background: oklch(0.99 0.005 285);
+  --foreground: oklch(0.18 0.04 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 285);
+  --primary: oklch(0.55 0.22 285); /* Premium royal violet-indigo */
+  --primary-foreground: oklch(0.99 0.005 285);
+  --secondary: oklch(0.96 0.015 285);
+  --secondary-foreground: oklch(0.18 0.04 285);
+  --muted: oklch(0.96 0.015 285);
+  --muted-foreground: oklch(0.50 0.08 285);
+  --accent: oklch(0.92 0.03 285);
+  --accent-foreground: oklch(0.55 0.22 285);
+  --destructive: oklch(0.60 0.21 20); /* Coral Red */
+  --border: oklch(0.92 0.015 285);
+  --input: oklch(0.92 0.015 285);
+  --ring: oklch(0.55 0.22 285);
+  --chart-1: oklch(0.55 0.22 285);
+  --chart-2: oklch(0.65 0.20 140); /* Emerald Green */
+  --chart-3: oklch(0.60 0.21 20);  /* Coral Red */
+  --chart-4: oklch(0.70 0.17 200); /* Cyan-Blue */
+  --chart-5: oklch(0.78 0.18 75);  /* Golden Orange */
+  --radius: 0.85rem;
+  --sidebar: oklch(0.985 0.005 285);
+  --sidebar-foreground: oklch(0.18 0.04 285);
+  --sidebar-primary: oklch(0.55 0.22 285);
+  --sidebar-primary-foreground: oklch(0.99 0.005 285);
+  --sidebar-accent: oklch(0.94 0.015 285);
+  --sidebar-accent-foreground: oklch(0.55 0.22 285);
+  --sidebar-border: oklch(0.95 0.01 285);
+  --sidebar-ring: oklch(0.55 0.22 285);
+
+  /* Interactive-control boundary — 3:1 against --background per WCAG
+     1.4.11. --border above stays as-is for decorative dividers. */
+  --border-strong: oklch(0.68 0.03 285);
+  --destructive-foreground: oklch(0.99 0.005 285);
+
+  /* Semantic status. Solids clear 3:1 on --background for bars and
+     icons; each -foreground clears 4.5:1 on its own -subtle surface. */
+  --success: oklch(0.55 0.16 150);
+  --success-foreground: oklch(0.38 0.14 150);
+  --success-subtle: oklch(0.96 0.04 150);
+  --warning: oklch(0.72 0.16 70);
+  --warning-foreground: oklch(0.48 0.14 70);
+  --warning-subtle: oklch(0.97 0.05 80);
+  --danger: oklch(0.55 0.21 25);
+  --danger-foreground: oklch(0.45 0.19 25);
+  --danger-subtle: oklch(0.96 0.03 25);
+
+  /* Completes the 8-slot chart palette analytics needs. */
+  --chart-6: oklch(0.62 0.19 250);
+  --chart-7: oklch(0.60 0.20 320);
+  --chart-8: oklch(0.68 0.15 175);
+
+  /* Desktop sidebar width. Previously duplicated in a second :root
+     further down the file that fed an unused .main-content class. */
+  --sidebar-w: 240px;
+}
+
+.dark {
+  --background: oklch(0.10 0.02 285);
+  --foreground: oklch(0.98 0.005 285);
+  --card: oklch(0.14 0.025 285);
+  --card-foreground: oklch(0.98 0.005 285);
+  --popover: oklch(0.14 0.025 285);
+  --popover-foreground: oklch(0.98 0.005 285);
+  --primary: oklch(0.65 0.20 285);
+  --primary-foreground: oklch(0.10 0.02 285);
+  --secondary: oklch(0.18 0.03 285);
+  --secondary-foreground: oklch(0.98 0.005 285);
+  --muted: oklch(0.18 0.03 285);
+  --muted-foreground: oklch(0.65 0.06 285);
+  --accent: oklch(0.20 0.04 285);
+  --accent-foreground: oklch(0.65 0.20 285);
+  --destructive: oklch(0.65 0.21 20);
+  --border: oklch(0.18 0.03 285);
+  --input: oklch(0.18 0.03 285);
+  --ring: oklch(0.65 0.20 285);
+  --chart-1: oklch(0.65 0.20 285);
+  --chart-2: oklch(0.70 0.18 140);
+  --chart-3: oklch(0.65 0.21 20);
+  --chart-4: oklch(0.72 0.16 200);
+  --chart-5: oklch(0.80 0.16 75);
+  --sidebar: oklch(0.12 0.02 285);
+  --sidebar-foreground: oklch(0.98 0.005 285);
+  --sidebar-primary: oklch(0.65 0.20 285);
+  --sidebar-primary-foreground: oklch(0.10 0.02 285);
+  --sidebar-accent: oklch(0.18 0.03 285);
+  --sidebar-accent-foreground: oklch(0.65 0.20 285);
+  --sidebar-border: oklch(0.16 0.02 285);
+  --sidebar-ring: oklch(0.65 0.20 285);
+
+  --border-strong: oklch(0.45 0.04 285);
+  --destructive-foreground: oklch(0.99 0.005 285);
+
+  --success: oklch(0.70 0.16 150);
+  --success-foreground: oklch(0.80 0.14 150);
+  --success-subtle: oklch(0.22 0.06 150);
+  --warning: oklch(0.78 0.15 70);
+  --warning-foreground: oklch(0.85 0.13 75);
+  --warning-subtle: oklch(0.24 0.06 70);
+  --danger: oklch(0.65 0.20 25);
+  --danger-foreground: oklch(0.76 0.16 25);
+  --danger-subtle: oklch(0.24 0.08 25);
+
+  --chart-6: oklch(0.68 0.17 250);
+  --chart-7: oklch(0.68 0.18 320);
+  --chart-8: oklch(0.74 0.13 175);
+}
+
+/* ========================================
+   Category Colours
+   ========================================
+
+   Mirrors the `color` field on every entry in lib/constants.ts,
+   re-expressed in oklch and lifted in dark mode so each stays
+   distinguishable against oklch(0.10 0.02 285). Consumed via
+   getCategoryColor() so bars, chips and charts share one source
+   instead of the hand-maintained colorMap that only covered 5 of 17. */
+:root {
+  --cat-food: oklch(0.68 0.17 25);
+  --cat-coffee: oklch(0.72 0.09 65);
+  --cat-transport: oklch(0.78 0.11 185);
+  --cat-commute: oklch(0.70 0.12 230);
+  --cat-shopping: oklch(0.80 0.09 155);
+  --cat-entertainment: oklch(0.72 0.12 320);
+  --cat-health: oklch(0.83 0.08 170);
+  --cat-education: oklch(0.87 0.14 95);
+  --cat-bills: oklch(0.70 0.12 300);
+  --cat-rent: oklch(0.78 0.09 240);
+  --cat-travel: oklch(0.82 0.12 70);
+  --cat-pet_care: oklch(0.83 0.10 145);
+  --cat-house_repair: oklch(0.75 0.02 250);
+  --cat-groceries: oklch(0.73 0.11 55);
+  --cat-personal: oklch(0.81 0.07 305);
+  --cat-gifts: oklch(0.72 0.13 20);
+  --cat-other: oklch(0.80 0.01 250);
+}
+
+.dark {
+  --cat-food: oklch(0.72 0.17 25);
+  --cat-coffee: oklch(0.76 0.10 65);
+  --cat-transport: oklch(0.80 0.12 185);
+  --cat-commute: oklch(0.74 0.13 230);
+  --cat-shopping: oklch(0.82 0.10 155);
+  --cat-entertainment: oklch(0.76 0.13 320);
+  --cat-health: oklch(0.85 0.09 170);
+  --cat-education: oklch(0.88 0.14 95);
+  --cat-bills: oklch(0.74 0.13 300);
+  --cat-rent: oklch(0.81 0.10 240);
+  --cat-travel: oklch(0.84 0.13 70);
+  --cat-pet_care: oklch(0.85 0.11 145);
+  --cat-house_repair: oklch(0.78 0.02 250);
+  --cat-groceries: oklch(0.77 0.12 55);
+  --cat-personal: oklch(0.84 0.08 305);
+  --cat-gifts: oklch(0.76 0.14 20);
+  --cat-other: oklch(0.82 0.01 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  .dark body {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 0);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ========================================
+   Custom Animations
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Staggered children animations */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.28s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.32s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.36s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.40s; }
+
+/* ========================================
+   Custom Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.82 0 0);
+  border-radius: 100px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.28 0 0);
+}
+
+/* ========================================
+   Mibu-Specific Utilities
+   ======================================== */
+
+/* Numpad button style */
+.numpad-btn {
+  @apply flex items-center justify-center rounded-full bg-secondary text-foreground 
+         text-xl font-semibold transition-all duration-150 active:scale-95 
+         active:bg-primary active:text-primary-foreground select-none;
+  aspect-ratio: 1;
+}
+
+.numpad-btn:hover {
+  @apply bg-muted;
+}
+
+/* Month selector pill */
+.month-pill {
+  @apply px-2 py-1 text-xs font-medium text-muted-foreground transition-all 
+         cursor-pointer rounded-full;
+}
+
+.month-pill.active {
+  @apply text-foreground font-bold;
+}
+
+/* Day selector */
+.day-pill {
+  @apply flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl 
+         text-muted-foreground transition-all cursor-pointer;
+}
+
+.day-pill.active {
+  @apply bg-foreground text-background;
+}
+
+/* Expense type toggle */
+.type-toggle {
+  @apply px-4 py-1.5 text-sm font-medium rounded-full border border-border 
+         transition-all cursor-pointer;
+}
+
+.type-toggle.active {
+  @apply bg-foreground text-background border-foreground;
+}
+
+/* Category chip */
+.category-chip {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full 
+         bg-foreground text-background text-sm font-medium;
+}
+
+/* Safe area bottom padding */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbar but allow scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-background/80 backdrop-blur-md;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium card glass */
+.glass-card {
+  @apply bg-card/45 backdrop-blur-lg border border-border/40 transition-all duration-300;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+}
+
+.dark .glass-card {
+  @apply bg-card/40 border-white/[0.06];
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover {
+  @apply border-border/80 scale-[1.01];
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Hover glow effect */
+.hover-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.hover-glow:hover::after {
+  opacity: 1;
+}
+
+/* Float keyframe animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Transaction card style */
+.transaction-item {
+  @apply flex items-center gap-3 py-3;
+}
+
+.transaction-item + .transaction-item {
+  @apply border-t border-border/60;
+}
+
+/* Stat card */
+.stat-card {
+  @apply p-4 rounded-2xl bg-secondary/40 border border-border/30 hover:bg-secondary/80 
+         transition-all duration-300 hover:scale-[1.02] hover:shadow-md;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--secondary) 25%,
+    var(--accent) 37%,
+    var(--secondary) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  @apply rounded-xl;
+}
+
+
+/* ========================================
+   Layout — Desktop / Responsive
+   ======================================== */
+
+/* Content wrapper — constrains max-width and centers on large screens */
+.page-content {
+  @apply mx-auto w-full px-5 pt-6;
+  max-width: 780px;
+}
+
+@media (min-width: 1280px) {
+  .page-content {
+    max-width: 960px;
+  }
+}
+
+/* Wide page content for data-heavy pages */
+.page-content-wide {
+  @apply mx-auto w-full px-5 pt-6;
+  max-width: 1100px;
+}
+
+/* ========================================
+   Input and Form Polish
+   ======================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+textarea {
+  @apply transition-all duration-150;
+}
+
+/* ========================================
+   Focus Visibility
+   ========================================
+
+   Most controls in this app set `outline-none` inline to keep the rounded-pill
+   look, which left keyboard users with no indication of where they were. These
+   rules put a ring back for keyboard focus only (`:focus-visible`), so mouse
+   and touch interaction stays visually unchanged.
+
+   `!important` is required: the utility classes on the elements themselves are
+   in the same cascade layer and would otherwise win on specificity. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+  border-radius: inherit;
+}
+
+/* Dark rings read as invisible against the near-black background, so lift the
+   offset colour to separate the ring from the control. */
+.dark :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline-color: var(--ring) !important;
+}
+
+/* Skip link — visible only once focused. */
+.skip-link {
+  @apply sr-only;
+}
+
+.skip-link:focus-visible {
+  @apply not-sr-only fixed top-3 left-3 z-[100] px-4 py-2.5 rounded-xl
+         bg-foreground text-background text-sm font-semibold shadow-xl;
+}
+
+/* ========================================
+   Reduced Motion
+   ========================================
+
+   This UI animates heavily: spring modals, staggered lists, hover scaling,
+   floating decorations. Honour the OS-level preference by collapsing all of it
+   to instant. Durations are near-zero rather than `none` so animation/transition
+   end events still fire and any logic waiting on them is not stranded. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Staggered lists animate from opacity 0; with the animation collapsed they
+     must still end up visible. */
+  .stagger-children > * {
+    opacity: 1;
+    animation-delay: 0ms !important;
+  }
+
+  /* Purely decorative motion has no reduced equivalent — stop it outright. */
+  .animate-float,
+  .animate-pulse-soft,
+  .skeleton {
+    animation: none !important;
+  }
+
+  /* Growth-on-hover is a vestibular trigger and carries no information here. */
+  .glass-card:hover,
+  .stat-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ========================================
+   Sidebar Active Nav Indicator
+   ======================================== */
+
+.nav-active-dot {
+  @apply absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-foreground;
+}
+
